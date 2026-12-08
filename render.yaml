@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: hammil
+    runtime: docker
+    plan: free
+    healthCheckPath: /en/
+    envVars:
+      - key: SITE_URL
+        value: https://hammil.onrender.com   # change to your real URL after the first deploy
+      - key: WORKERS
+        value: "2"
+      - key: MAX_FILESIZE_MB
+        value: "300"

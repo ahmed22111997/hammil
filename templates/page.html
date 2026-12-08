@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="%%LANG%%" dir="%%DIR%%">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>%%TITLE%%</title>
+<meta name="description" content="%%DESC%%">
+<link rel="canonical" href="%%CANON%%">
+%%ALTERNATES%%
+<meta property="og:type" content="website">
+<meta property="og:title" content="%%TITLE%%">
+<meta property="og:description" content="%%DESC%%">
+<meta property="og:url" content="%%CANON%%">
+<meta property="og:image" content="%%SITE%%/icon-512.png">
+<meta property="og:locale" content="%%LANG%%">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#3f7a76">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<script type="application/ld+json">%%JSONLD%%</script>
+<style>
+  :root{--bg:#f4f6f6;--card:#fff;--ink:#1d2326;--muted:#6b7478;--brand:#3f7a76;--brand2:#5f9c97;--soft:#e8f1f0;--line:#e3e7e8;--err:#c0392b}
+  @media (prefers-color-scheme:dark){:root{--bg:#101415;--card:#1a2022;--ink:#eef2f2;--muted:#9aa5a8;--soft:#1f2d2c;--line:#2b3336}}
+  [hidden]{display:none!important}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+  .wrap{max-width:660px;margin:0 auto;padding:36px 16px calc(40px + env(safe-area-inset-bottom))}
+  .top{display:flex;justify-content:flex-start;margin-bottom:8px;min-height:36px}
+  .logo{width:68px;height:68px;border-radius:18px;background:linear-gradient(135deg,var(--brand2),var(--brand));display:grid;place-items:center;margin:0 auto 12px;box-shadow:0 8px 24px #3f7a7640}
+  .logo svg{width:36px;fill:#fff}
+  h1{text-align:center;margin:0 0 6px;font-size:26px}
+  .sub{text-align:center;color:var(--muted);margin:0 0 24px;font-size:15px}
+  form{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:0 2px 10px #0000000a}
+  form:focus-within{border-color:var(--brand2)}
+  input,select{font:inherit;color:var(--ink)}
+  #url{flex:1;min-width:0;border:0;background:transparent;font-size:16px;padding:12px 10px;outline:none;direction:ltr;text-align:left}
+  button{font:inherit;border:0;border-radius:12px;background:var(--brand);color:#fff;font-size:15px;font-weight:600;padding:11px 16px;cursor:pointer;white-space:nowrap}
+  button:disabled{opacity:.55;cursor:default}
+  .ghost{background:var(--soft);color:var(--brand)}
+  .chip{background:transparent;color:var(--muted);border:1px solid var(--line);font-weight:500;padding:7px 12px;font-size:13px}
+  .msg{margin-top:14px;text-align:center;color:var(--muted);font-size:14px}
+  .err{color:var(--err)}
+  .card{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;animation:in .25s ease}
+  @keyframes in{from{opacity:0;transform:translateY(6px)}}
+  .hero{position:relative}
+  .hero img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--soft)}
+  .dur{position:absolute;bottom:10px;left:10px;background:#000b;color:#fff;font-size:12px;padding:3px 7px;border-radius:6px;direction:ltr}
+  .meta{padding:14px 16px 6px}
+  .meta h2{font-size:16px;margin:0 0 4px;line-height:1.5}
+  .meta p{margin:0;color:var(--muted);font-size:13px}
+  .body{padding:8px 16px 16px;display:grid;gap:12px}
+  .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--soft);border-radius:12px;padding:4px}
+  .seg button{background:transparent;color:var(--muted);padding:9px}
+  .seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px #0001}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .q{background:var(--card);border:1px solid var(--line);color:var(--ink);font-weight:500;padding:8px 13px}
+  .q.on{border-color:var(--brand);background:var(--soft);color:var(--brand);font-weight:700}
+  details{border:1px dashed var(--line);border-radius:12px;padding:10px 12px}
+  summary{cursor:pointer;font-size:14px;color:var(--brand);font-weight:600}
+  .clip{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+  .clip input{width:84px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);text-align:center;direction:ltr}
+  .hint{font-size:12px;color:var(--muted);margin-top:6px}
+  .go{width:100%;padding:14px;font-size:16px}
+  .prog{display:none}
+  .bar{height:10px;background:var(--soft);border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand2),var(--brand));border-radius:99px;transition:width .3s}
+  .bar.ind i{width:35%;animation:slide 1.1s infinite ease-in-out}
+  @keyframes slide{0%{transform:translateX(200%)}100%{transform:translateX(-300%)}}
+  .stats{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:6px}
+  .done{display:none;text-align:center}
+  .done a{text-decoration:none}
+  h3{font-size:15px;margin:36px 0 10px;display:flex;justify-content:space-between;align-items:center}
+  .hist{display:grid;gap:8px}
+  .h{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;cursor:pointer}
+  .h img{width:72px;height:44px;object-fit:cover;border-radius:8px;background:var(--soft);flex:none}
+  .h div{min-width:0;flex:1}
+  .h b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .h small{color:var(--muted);font-size:11px}
+  .empty{color:var(--muted);font-size:13px;text-align:center;padding:14px;border:1px dashed var(--line);border-radius:14px}
+  .feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:28px}
+  .feat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:13px;color:var(--muted)}
+  .feat b{display:block;color:var(--ink);font-size:14px;margin-bottom:3px}
+  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:32px;line-height:1.8}
+  .top{justify-content:space-between;align-items:center}
+  .langsel{font-size:13px;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+  .sec{margin-top:36px}
+  .sec h2{font-size:18px;margin:0 0 12px}
+  ol.steps{margin:0;padding-inline-start:22px;line-height:2;color:var(--muted)}
+  .faq details{background:var(--card);border:1px solid var(--line);border-style:solid;margin-bottom:8px}
+  .faq summary{color:var(--ink)}
+  .faq p{margin:8px 0 0;color:var(--muted);font-size:14px;line-height:1.7}
+  .tools{display:flex;flex-wrap:wrap;gap:8px}
+  .tools a{font-size:13px;color:var(--brand);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px}
+  .tools a.cur{background:var(--soft);font-weight:700}
+  .toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;transition:transform .3s,opacity .3s;opacity:0;z-index:9}
+  .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><button id="install" class="chip" hidden>%%ui.install%%</button><span></span>%%LANGSEL%%</div>
+  <div class="logo"><svg viewBox="0 0 24 24"><path d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4l3.3 3.3V4a1 1 0 0 1 1-1zM5 19h14a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2z"/></svg></div>
+  <h1>%%H1%%</h1>
+  <p class="sub">%%SUB%%</p>
+
+  <form id="f">
+    <input id="url" type="text" inputmode="url" placeholder="https://..." autocomplete="off" spellcheck="false">
+    <button type="button" id="paste" class="ghost" title="%%ui.paste%%">%%ui.paste%%</button>
+    <button id="go">%%ui.search%%</button>
+  </form>
+  <div id="msg" class="msg"></div>
+  <div id="results"></div>
+
+  <h3>%%ui.history%% <button class="chip" id="clear" hidden>%%ui.clear%%</button></h3>
+  <div id="hist" class="hist"></div>
+
+  <div class="feats">%%FEATS%%</div>
+  <section class="sec"><h2>%%HOW_T%%</h2><ol class="steps">%%STEPS%%</ol></section>
+  <section class="sec faq"><h2>%%FAQ_T%%</h2>%%FAQ%%</section>
+  <nav class="sec"><h2>%%MORE%%</h2><div class="tools">%%TOOLS%%</div></nav>
+  <footer>%%ui.footer%%</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const T = %%UI_JSON%%, LANG = '%%LANG%%', DEFAULT_KIND = '%%KIND%%';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tm = s => { if (s == null || !isFinite(s)) return ''; s = Math.round(s); const h = Math.floor(s/3600), m = Math.floor(s%3600/60), x = s%60;
+  return (h ? h + ':' + String(m).padStart(2,'0') : m) + ':' + String(x).padStart(2,'0'); };
+const parseTm = v => { v = (v||'').trim(); if (!v) return null; const p = v.split(':').map(Number); if (p.some(isNaN)) return NaN;
+  return p.reduce((a, b) => a * 60 + b, 0); };
+const size = b => !b ? '' : b > 1048576 ? (b/1048576).toFixed(1) + ' MB' : Math.round(b/1024) + ' KB';
+const num = n => n == null ? '' : n >= 1e6 ? (n/1e6).toFixed(1) + 'M' : n >= 1e3 ? (n/1e3).toFixed(1) + 'K' : n;
+const findUrls = t => [...new Set((t||'').match(/https?:\/\/[^\s"'<>]+/g) || [])];
+function toast(t){ const el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 2600); }
+const tr = m => (T.errs && T.errs[m]) || T.failed;
+function msg(t, err){ $('msg').className = 'msg' + (err ? ' err' : ''); $('msg').textContent = t || ''; }
+
+// ---------- search ----------
+async function search(text){
+  const urls = findUrls(text);
+  if (!urls.length) return msg(T.noUrl, true);
+  $('go').disabled = true; $('results').innerHTML = '';
+  msg(urls.length > 1 ? T.readingN.replace('{n}', urls.length) : T.reading);
+  let fails = 0;
+  await Promise.all(urls.slice(0, 10).map(async u => {
+    try {
+      const r = await fetch('/api/info?url=' + encodeURIComponent(u));
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.detail || T.failed);
+      $('results').append(makeCard(u, d));
+    } catch (e) { fails++; if (urls.length === 1) msg(tr(e.message), true); }
+  }));
+  if (urls.length > 1) msg(fails ? T.failedN.replace('{f}', fails).replace('{n}', urls.length) : '', !!fails);
+  else if (!fails) msg('');
+  $('go').disabled = false;
+}
+
+$('f').onsubmit = e => { e.preventDefault(); search($('url').value); };
+$('url').addEventListener('paste', () => setTimeout(() => findUrls($('url').value).length && search($('url').value), 0));
+$('paste').onclick = async () => {
+  try { const t = await navigator.clipboard.readText(); $('url').value = t; if (findUrls(t).length) search(t); else toast(T.clipEmpty); }
+  catch { $('url').focus(); toast(T.longPress); }
+};
+
+// ---------- card ----------
+function makeCard(url, d){
+  const el = document.createElement('div'); el.className = 'card';
+  const qs = d.qualities.length ? d.qualities : [0];
+  let kind = d.has_video ? DEFAULT_KIND : 'audio', height = qs[0], afmt = 'mp3';
+  el.innerHTML = `
+    <div class="hero">${d.thumbnail ? `<img src="${esc(d.thumbnail)}" alt="" referrerpolicy="no-referrer" loading="lazy">` : ''}
+      ${d.duration ? `<span class="dur">${tm(d.duration)}</span>` : ''}</div>
+    <div class="meta"><h2>${esc(d.title)}</h2>
+      <p>${[d.uploader, d.site, d.views ? num(d.views) + ' ' + T.views : ''].filter(Boolean).map(esc).join(' · ')}</p></div>
+    <div class="body">
+      <div class="seg">${d.has_video ? `<button data-k="video">${T.video}</button>` : ''}<button data-k="audio">${T.audio}</button></div>
+      <div class="row vq">${qs.map(h => `<button class="q" data-h="${h}">${h ? (h >= 2160 ? '4K' : h + 'p') : T.best}</button>`).join('')}</div>
+      <div class="row aq" hidden><button class="q" data-a="mp3">MP3</button><button class="q" data-a="m4a">${T.m4a}</button></div>
+      <details><summary>${T.clip}</summary>
+        <div class="clip">${T.frm} <input class="s" placeholder="0:00"> ${T.to} <input class="e" placeholder="${tm(d.duration) || '1:30'}">
+          <button type="button" class="chip ring">${T.ring}</button></div>
+        <div class="hint">${T.timeHint}</div>
+      </details>
+      <button class="go">${T.download}</button>
+      <div class="prog"><div class="bar"><i></i></div><div class="stats"><span class="st">${T.waiting}</span><span class="sp"></span></div></div>
+      <div class="done"><a class="save"><button style="width:100%;padding:14px">${T.save}</button></a>
+        <div class="hint fn"></div><button class="chip again" style="margin-top:8px">${T.again}</button></div>
+    </div>`;
+  const q = s => el.querySelector(s), qa = s => el.querySelectorAll(s);
+  const refresh = () => {
+    qa('.seg button').forEach(b => b.classList.toggle('on', b.dataset.k === kind));
+    q('.vq').hidden = kind !== 'video'; q('.aq').hidden = kind !== 'audio';
+    qa('.vq .q').forEach(b => b.classList.toggle('on', +b.dataset.h === height));
+    qa('.aq .q').forEach(b => b.classList.toggle('on', b.dataset.a === afmt));
+  };
+  qa('.seg button').forEach(b => b.onclick = () => { kind = b.dataset.k; refresh(); });
+  qa('.vq .q').forEach(b => b.onclick = () => { height = +b.dataset.h; refresh(); });
+  qa('.aq .q').forEach(b => b.onclick = () => { afmt = b.dataset.a; refresh(); });
+  q('.ring').onclick = () => { kind = 'audio'; afmt = 'm4a'; q('.s').value = q('.s').value || '0:00';
+    const st0 = parseTm(q('.s').value) || 0; q('.e').value = tm(d.duration ? Math.min(st0 + 30, d.duration) : st0 + 30); refresh(); toast(T.ringSet); };
+  q('.again').onclick = () => { q('.done').style.display = 'none'; q('.go').style.display = ''; };
+  refresh();
+
+  q('.go').onclick = async () => {
+    const start = parseTm(q('.s').value), end = parseTm(q('.e').value);
+    if (Number.isNaN(start) || Number.isNaN(end)) return toast(T.badTime);
+    if (start != null && end != null && end <= start) return toast(T.endAfter);
+    q('.go').style.display = 'none'; q('.prog').style.display = 'block';
+    const bar = q('.bar'), st = q('.st'), sp = q('.sp');
+    bar.classList.add('ind'); bar.querySelector('i').style.width = ''; st.textContent = T.waiting; sp.textContent = '';
+    try {
+      const r = await fetch('/api/jobs', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url, kind, height, audio_format: afmt, start, end }) });
+      const { id, detail } = await r.json(); if (!r.ok) throw new Error(detail);
+      for (;;) {
+        await new Promise(r => setTimeout(r, 800));
+        const j = await (await fetch('/api/jobs/' + id)).json();
+        if (j.status === 'error' || j.detail) throw new Error(j.error || j.detail);
+        if (j.status === 'downloading' && j.percent != null) {
+          bar.classList.remove('ind'); bar.querySelector('i').style.width = j.percent + '%';
+          st.textContent = `${Math.floor(j.percent)}% · ${size(j.downloaded)} / ${size(j.total)}`;
+          sp.textContent = [j.speed ? size(j.speed) + '/s' : '', j.eta != null ? T.remaining + ' ' + tm(j.eta) : ''].filter(Boolean).join(' · ');
+        } else if (j.status === 'downloading') { st.textContent = T.downloading; }
+        else if (j.status === 'processing') { bar.classList.add('ind'); st.textContent = kind === 'audio' ? T.converting : T.merging; sp.textContent = ''; }
+        if (j.status === 'done') {
+          q('.prog').style.display = 'none'; q('.done').style.display = 'block';
+          const href = `/api/jobs/${id}/file`; q('.save').href = href; q('.save').setAttribute('download', j.filename);
+          q('.fn').textContent = `${j.filename} · ${size(j.size)}`;
+          const a = document.createElement('a'); a.href = href; a.download = j.filename; document.body.append(a); a.click(); a.remove();
+          addHistory({ url, title: d.title, thumb: d.thumbnail, site: d.site, kind, at: Date.now() });
+          toast(T.ready);
+          break;
+        }
+      }
+    } catch (e) {
+      q('.prog').style.display = 'none'; q('.go').style.display = ''; toast('❌ ' + (tr(e.message) || T.failed));
+    }
+  };
+  return el;
+}
+
+// ---------- history ----------
+const H_KEY = 'hammil_history';
+const getH = () => { try { return JSON.parse(localStorage.getItem(H_KEY)) || []; } catch { return []; } };
+function addHistory(item){ const h = getH().filter(x => !(x.url === item.url && x.kind === item.kind)); h.unshift(item); localStorage.setItem(H_KEY, JSON.stringify(h.slice(0, 30))); renderH(); }
+function renderH(){
+  const h = getH(); $('clear').hidden = !h.length;
+  $('hist').innerHTML = h.length ? h.map((x, i) => `<div class="h" data-i="${i}">
+      ${x.thumb ? `<img src="${esc(x.thumb)}" alt="" referrerpolicy="no-referrer" loading="lazy">` : '<img alt="">'}
+      <div><b>${esc(x.title)}</b><small>${x.kind === 'audio' ? '🎵' : '🎬'} ${esc(x.site || '')} · ${new Date(x.at).toLocaleDateString(LANG)}</small></div>
+      <span>↻</span></div>`).join('') : `<div class="empty">${T.histEmpty}</div>`;
+  $('hist').querySelectorAll('.h').forEach(r => r.onclick = () => { const x = h[r.dataset.i]; $('url').value = x.url; scrollTo({ top: 0, behavior: 'smooth' }); search(x.url); });
+}
+$('clear').onclick = () => { if (confirm(T.clearQ)) { localStorage.removeItem(H_KEY); renderH(); } };
+renderH();
+
+// ---------- PWA: install + share target ----------
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
+let deferred; addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; $('install').hidden = false; });
+$('install').onclick = async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; $('install').hidden = true; };
+const sp = new URLSearchParams(location.search);
+const shared = [sp.get('url'), sp.get('text'), sp.get('title')].filter(Boolean).join(' ');
+if (findUrls(shared).length) { $('url').value = findUrls(shared).join(' '); history.replaceState(null, '', location.pathname); search(shared); }
+</script>
+</body>
+</html>
